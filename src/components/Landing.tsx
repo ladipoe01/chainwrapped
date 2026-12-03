@@ -5,9 +5,9 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { StoryPlayer } from "@/components/StoryPlayer";
 import { HeadToHead } from "@/components/HeadToHead";
-import { aggregate, loadWalletYear } from "@/lib/adapters";
+import { aggregate, hasMockData, loadWalletYear, zeroChainStats } from "@/lib/adapters";
 import { gradeWallet, type WalletGrade } from "@/lib/grading";
-import { DEMO_WALLET, shortAddress } from "@/lib/mockData";
+import { DEMO_WALLET } from "@/lib/mockData";
 import {
   ALL_CHAIN_IDS,
   CHAINS,
@@ -19,11 +19,12 @@ import {
 import { EASE_IN_OUT } from "@/lib/motion";
 import { ThemeToggle } from "@/lib/theme-mode";
 
+/** Default picker: every supported chain, not just the demo wallet's
+    three — Robinhood included. A real wallet's load narrows this to
+    its active chains; the demo resets it to the full list. */
 const DEMO_FILTERS: { id: ChainFilter; label: string }[] = [
   { id: "all", label: "All chains" },
-  { id: "bsc", label: "BSC" },
-  { id: "ethereum", label: "Ethereum" },
-  { id: "solana", label: "Solana" },
+  ...ALL_CHAIN_IDS.map((c) => ({ id: c as ChainFilter, label: CHAINS[c].short })),
 ];
 
 
@@ -71,6 +72,8 @@ export default function Landing({
   const [grade, setGrade] = useState<WalletGrade | null>(null);
   /** chains whose stats are labelled sample data (mock fallback) */
   const [sampleChains, setSampleChains] = useState<ChainId[]>([]);
+  /** chain the demo wallet has no mock data for — shown as honest zeros */
+  const [demoZeroChain, setDemoZeroChain] = useState<ChainId | null>(null);
   /** the real address the current story is about ("" = demo) */
   const [realAddress, setRealAddress] = useState("");
   const autoLoaded = useRef(false);
@@ -79,6 +82,7 @@ export default function Landing({
     async (addr: string, f: ChainFilter) => {
       setLoading(true);
       setError(null);
+      setDemoZeroChain(null);
       try {
         const res = await fetch(`/api/stats?address=${encodeURIComponent(addr)}`);
         if (!res.ok) {
@@ -123,7 +127,19 @@ export default function Landing({
     setLoading(true);
     setError(null);
     try {
-      const s = await loadWalletYear(DEMO_WALLET, f);
+      setFilters(DEMO_FILTERS);
+      setActiveChains([]);
+      setDemoZeroChain(null);
+      let s: AggregatedStats;
+      if (f === "all" || hasMockData(f as ChainId)) {
+        s = await loadWalletYear(DEMO_WALLET, f);
+      } else {
+        // Demo wallet only has mock data for BSC / Ethereum / Solana.
+        // Any other chain shows honest zeros — never the demo numbers
+        // under another chain's name.
+        s = aggregate(DEMO_WALLET, [zeroChainStats(f as ChainId, DEMO_WALLET.address)]);
+        setDemoZeroChain(f as ChainId);
+      }
       setStats(s);
       setGrade(gradeWallet(s));
       setSampleChains([]);
@@ -157,6 +173,10 @@ export default function Landing({
     sampleChains.length > 0
       ? `${sampleChains.map((c) => CHAINS[c].short).join(", ")} ${sampleChains.length === 1 ? "is" : "are"} sample data — no keyless history exists for ${sampleChains.length === 1 ? "this chain" : "these chains"}, so ${sampleChains.length === 1 ? "it shows" : "they show"} the demo numbers, clearly labelled.`
       : null;
+
+  const demoZeroNote = demoZeroChain
+    ? `Demo wallet has no activity on ${CHAINS[demoZeroChain].name} — paste your own wallet to see real numbers.`
+    : null;
 
   const activeNote =
     activeChains.length > 0
@@ -260,6 +280,11 @@ export default function Landing({
               Sample data · {sampleNote}
             </p>
           )}
+          {demoZeroNote && (
+            <p className="mx-auto mt-2 max-w-md rounded-full border border-black/15 dark:border-white/20 bg-black/5 dark:bg-white/10 px-4 py-1.5 text-xs font-bold text-black/60 dark:text-white/60">
+              {demoZeroNote}
+            </p>
+          )}
         </motion.div>
 
         {/* chain switcher */}
@@ -298,16 +323,6 @@ export default function Landing({
               );
             })}
           </div>
-        </motion.div>
-
-        {/* demo wallet */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0, transition: { delay: 0.7, duration: 0.9, ease: EASE_IN_OUT } }}
-          className="mt-6 flex items-center gap-2 rounded-full border border-black/15 dark:border-white/20 bg-black/5 dark:bg-white/10 px-4 py-2 text-sm font-semibold text-black/70 dark:text-white/70"
-        >
-          <span className="h-2 w-2 rounded-full bg-emerald-500" />
-          Demo wallet {shortAddress(DEMO_WALLET.address)}
         </motion.div>
 
         {/* feature strip */}

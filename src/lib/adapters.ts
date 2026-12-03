@@ -46,6 +46,47 @@ export const ADAPTERS: Partial<Record<ChainId, ChainAdapter>> = {
   solana: new MockAdapter("solana"),
 };
 
+/** Does the demo wallet have mock data for this chain? */
+export function hasMockData(chain: ChainId): boolean {
+  return ADAPTERS[chain] !== undefined;
+}
+
+/**
+ * All-zero stats for one chain — used when the demo wallet is viewed on
+ * a chain it has no mock data for (e.g. Robinhood). Honest zeros, never
+ * the demo numbers under another chain's name.
+ */
+export function zeroChainStats(chain: ChainId, address: string): ChainStats {
+  const native = CHAINS[chain].symbol;
+  return {
+    chain,
+    address,
+    txCount: 0,
+    activeDays: 0,
+    firstTxDate: "—",
+    feesNative: 0,
+    feesUsd: 0,
+    volumeUsd: 0,
+    mostActiveMonth: "—",
+    mostActiveMonthTxns: 0,
+    mostActiveDay: "—",
+    mostActiveDayTxns: 0,
+    topTokens: [],
+    distinctTokens: 0,
+    bestTrade: { pair: "—", token: "—", pnlUsd: 0, pnlPct: 0, date: "—" },
+    worstTrade: { pair: "—", token: "—", pnlUsd: 0, pnlPct: 0, date: "—" },
+    longestHold: { symbol: native, days: 0, bought: "—", stillHeld: false },
+    nfts: { count: 0, collections: 0, topCollection: "—", topCollectionCount: 0 },
+    protocols: [],
+    winRate: 0,
+    profitableTrades: 0,
+    totalTrades: 0,
+    realizedPnlUsd: 0,
+    peakValueUsd: 0,
+    peakDate: "—",
+  };
+}
+
 /** Load the demo wallet's year across the requested chains. */
 export async function loadWalletYear(
   wallet: WalletYear,
