@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { toPng } from "html-to-image";
-import type { AggregatedStats } from "@/lib/types";
+import type { AggregatedStats, ChainFilter, ChainId } from "@/lib/types";
 import type { WalletGrade } from "@/lib/grading";
 import { ShareCard } from "./ShareCard";
 import { SlideBackground } from "./SlideBackground";
@@ -20,14 +20,52 @@ interface StoryPlayerProps {
   stats: AggregatedStats;
   grade: WalletGrade;
   onExit: () => void;
+  /** real address this story is about ("" = demo) — drives the share link */
+  shareAddress?: string;
+  shareChain?: ChainFilter;
+  /** chains whose stats are labelled sample data (mock fallback) */
+  sampleChains?: ChainId[];
 }
 
-export function StoryPlayer({ stats, grade, onExit }: StoryPlayerProps) {
+export function StoryPlayer({
+  stats,
+  grade,
+  onExit,
+  shareAddress = "",
+  shareChain = "all",
+  sampleChains = [],
+}: StoryPlayerProps) {
   const [index, setIndex] = useState(0);
   const [progress, setProgress] = useState(0);
   const [paused, setPaused] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [copied, setCopied] = useState(false);
   const shareRef = useRef<HTMLDivElement>(null);
+
+  const isSample = sampleChains.some((c) => stats.chainIds.includes(c));
+
+  const shareUrl = useCallback(() => {
+    const base = typeof window !== "undefined" ? window.location.origin : "https://chainwrapped.vercel.app";
+    if (!shareAddress) return `${base}/`;
+    const chain = shareChain === "all" ? "" : `&chain=${shareChain}`;
+    return `${base}/?address=${encodeURIComponent(shareAddress)}${chain}`;
+  }, [shareAddress, shareChain]);
+
+  const copyShareLink = useCallback(async () => {
+    const url = shareUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  }, [shareUrl]);
 
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
@@ -126,7 +164,7 @@ export function StoryPlayer({ stats, grade, onExit }: StoryPlayerProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black">
       <div
-        className="relative h-[100dvh] w-full max-w-[430px] overflow-hidden md:h-[860px] md:rounded-[2.5rem] md:border md:border-white/10 md:shadow-[0_0_90px_rgba(0,0,0,0.6)]"
+        className="relative h-[100dvh] w-full max-w-[430px] overflow-hidden md:h-[min(920px,100dvh-32px)] md:max-w-[500px] md:rounded-[2.5rem] md:border md:border-white/10 md:shadow-[0_0_90px_rgba(0,0,0,0.6)]"
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerLeave={() => setPaused(false)}
@@ -164,7 +202,13 @@ export function StoryPlayer({ stats, grade, onExit }: StoryPlayerProps) {
             >
               Chainwrapped · {stats.label}
             </span>
-            <button
+            <span className="flex items-center gap-2">
+              {isSample && (
+                <span className="rounded-full bg-[#FFB020] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-black">
+                  Sample data
+                </span>
+              )}
+              <button
               onClick={(e) => {
                 e.stopPropagation();
                 onExit();
@@ -177,6 +221,7 @@ export function StoryPlayer({ stats, grade, onExit }: StoryPlayerProps) {
             >
               ×
             </button>
+            </span>
           </div>
         </div>
 
@@ -198,6 +243,8 @@ export function StoryPlayer({ stats, grade, onExit }: StoryPlayerProps) {
                 shareCard={<ShareCard ref={shareRef} stats={stats} grade={grade} />}
                 onDownload={downloadPoster}
                 onReplay={() => goTo(0)}
+                onShare={copyShareLink}
+                shareCopied={copied}
               />
             </motion.div>
           </AnimatePresence>

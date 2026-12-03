@@ -129,9 +129,11 @@ interface SlideProps {
   shareCard: React.ReactNode;
   onDownload: () => void;
   onReplay: () => void;
+  onShare?: () => void;
+  shareCopied?: boolean;
 }
 
-export function Slide({ index, stats, grade, shareCard, onDownload, onReplay }: SlideProps) {
+export function Slide({ index, stats, grade, shareCard, onDownload, onReplay, onShare, shareCopied }: SlideProps) {
   const theme = SLIDE_THEMES[index];
   switch (index) {
     case 0:
@@ -594,6 +596,14 @@ export function Slide({ index, stats, grade, shareCard, onDownload, onReplay }: 
               className="w-full rounded-full bg-[var(--accent)] py-3.5 text-base font-bold text-[var(--on-accent)] transition active:scale-95"
             >
               Download poster
+            </button>
+            <button
+              onClick={onShare}
+              onPointerDown={(e) => e.stopPropagation()}
+              onPointerUp={(e) => e.stopPropagation()}
+              className="w-full rounded-full bg-[var(--card)] py-3 text-sm font-bold text-[var(--ink)] transition active:scale-95"
+            >
+              {shareCopied ? "Share link copied ✓" : "Copy share link"}
             </button>
             <button
               onClick={onReplay}

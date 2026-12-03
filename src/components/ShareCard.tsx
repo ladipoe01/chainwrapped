@@ -12,7 +12,7 @@ interface ShareCardProps {
 
 /**
  * The shareable poster, in the same visual system as the story:
- * black background, acid-lime score, one ghost "2026" behind it.
+ * black background, amber score, one ghost "2026" behind it.
  * Styled with INLINE styles + hex/rgba colours only — html-to-image
  * snapshots this node to PNG, and exotic colour functions (oklch/lab)
  * do not survive the export. Keep it that way.
@@ -73,12 +73,12 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
         >
           <path
             d="M50 0 C56 34 66 44 100 50 C66 56 56 66 50 100 C44 66 34 56 0 50 C34 44 44 34 50 0 Z"
-            fill="#C6F135"
+            fill="#FFB020"
           />
         </svg>
 
         <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
-          <div style={{ fontSize: 13, letterSpacing: 3, fontWeight: 700, color: "#C6F135" }}>
+          <div style={{ fontSize: 13, letterSpacing: 3, fontWeight: 700, color: "#FFB020" }}>
             CHAINWRAPPED · 2026
           </div>
           <div style={{ fontSize: 13, marginTop: 6, color: "rgba(255,255,255,0.7)" }}>
@@ -88,14 +88,14 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
           <div style={{ marginTop: 34 }}>
             <div style={{ fontSize: 15, color: "rgba(255,255,255,0.85)" }}>Wallet Score</div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
-              <span style={{ fontSize: 96, fontWeight: 900, lineHeight: 1, color: "#C6F135" }}>
+              <span style={{ fontSize: 96, fontWeight: 900, lineHeight: 1, color: "#FFB020" }}>
                 {grade.score}
               </span>
               <span
                 style={{
                   fontSize: 40,
                   fontWeight: 900,
-                  background: "#C6F135",
+                  background: "#FFB020",
                   color: "#0A0B0D",
                   borderRadius: 14,
                   padding: "2px 12px",
@@ -144,7 +144,7 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
                   padding: "12px 14px",
                 }}
               >
-                <div style={{ fontSize: 11, color: "rgba(198,241,53,0.8)", letterSpacing: 1 }}>
+                <div style={{ fontSize: 11, color: "rgba(255,176,32,0.85)", letterSpacing: 1 }}>
                   {s.label.toUpperCase()}
                 </div>
                 <div style={{ fontSize: 22, fontWeight: 700, marginTop: 2, color: "#FFFFFF" }}>

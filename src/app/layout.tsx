@@ -26,10 +26,37 @@ const inter = Inter({
   weight: ["400", "500", "600", "700", "800"],
 });
 
+const SITE_URL = "https://chainwrapped.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "ChainWrapped — Your Year Onchain",
   description:
     "Paste a wallet, get your year onchain Wrapped style: graded stats, a Wallet Score, a persona and a shareable poster. BSC, Ethereum and Solana.",
+  icons: { icon: "/favicon.svg" },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "ChainWrapped",
+    title: "ChainWrapped — Your Year Onchain",
+    description:
+      "Paste a wallet, get your year onchain Wrapped style: graded stats, a Wallet Score, a persona and a shareable poster. BSC, Ethereum and Solana.",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "ChainWrapped — Your year onchain, Wrapped.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ChainWrapped — Your Year Onchain",
+    description:
+      "Paste a wallet, get your year onchain Wrapped style: graded stats, a Wallet Score, a persona and a shareable poster. BSC, Ethereum and Solana.",
+    images: ["/og.png"],
+  },
 };
 
 export default function RootLayout({

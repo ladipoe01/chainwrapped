@@ -6,7 +6,13 @@ Paste a wallet address, get your year as a 16-slide story: every swap, every min
 
 BSC, Ethereum and Solana are all first-class — BSC leads the ordering (the home chain), Solana sits right alongside the EVM chains.
 
-> Phase 1 runs on realistic mock data for one fictional demo wallet. No wallet connection, no signing, no real user data. Real chain-data wiring is the next phase.
+> Phase 2 runs on real chain data, keyless only: Ethereum via the
+> Routescan API, Solana via the public mainnet RPC, prices via the
+> CoinGecko demo API (no key). BSC has no keyless history source
+> (pruned public RPCs, logs disabled, Etherscan BSC is paid-only), so
+> BSC shows clearly-labelled sample data for active wallets and honest
+> zeros for inactive ones. The landing defaults to a fictional demo
+> wallet; paste any EVM or Solana address to see its real 2026.
 
 ## Features
 
