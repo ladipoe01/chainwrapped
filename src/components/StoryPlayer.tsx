@@ -11,7 +11,10 @@ import { SLIDE_COUNT, Slide } from "./slides";
 import { SLIDE_THEMES } from "@/lib/theme";
 import { EASE_IN_OUT } from "@/lib/motion";
 
-const SLIDE_MS = 6000;
+/** Auto-advance pacing (ms per slide) — 8s, in git-wrapped's own range
+    (its demo runs ~4s cover, ~6s intro, ~12s for long animated slides).
+    Slow and calm, not brisk. */
+const SLIDE_MS = 8000;
 
 interface StoryPlayerProps {
   stats: AggregatedStats;
@@ -156,7 +159,7 @@ export function StoryPlayer({ stats, grade, onExit }: StoryPlayerProps) {
           </div>
           <div className="mt-3 flex items-center justify-between px-1">
             <span
-              className="text-[11px] font-bold uppercase tracking-[0.25em]"
+              className="font-mono text-[11px] font-bold uppercase tracking-[0.25em]"
               style={{ color: theme.ink, opacity: 0.8 }}
             >
               Chainwrapped · {stats.label}
@@ -177,16 +180,16 @@ export function StoryPlayer({ stats, grade, onExit }: StoryPlayerProps) {
           </div>
         </div>
 
-        {/* Slide content — one smooth ease-in-out glide per change */}
+        {/* Slide content — one slow, smooth ease-in-out glide per change */}
         <div className="absolute inset-0 z-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={index}
               className="h-full w-full"
-              initial={{ opacity: 0, x: 48 }}
+              initial={{ opacity: 0, x: 32 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -48 }}
-              transition={{ duration: 0.55, ease: EASE_IN_OUT }}
+              exit={{ opacity: 0, x: -32 }}
+              transition={{ duration: 0.9, ease: EASE_IN_OUT }}
             >
               <Slide
                 index={index}

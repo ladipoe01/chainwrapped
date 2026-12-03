@@ -91,7 +91,7 @@ function pickPersona(s: AggregatedStats, subs: SubScores): Persona {
     return {
       name: "The Quiet Accumulator",
       tagline: "Buys. Holds. Says nothing.",
-      summary: `You barely flinched all year — your longest hold ran ${s.longestHold.days} days and counting. While everyone else panic-sold, you just kept stacking.`,
+      summary: `You barely flinched all year — your longest hold ran ${s.longestHold.days} days and counting. While everyone else panic sold, you just kept stacking.`,
     };
   }
   if (subs.profitability >= 75 && subs.activity >= 70) {
@@ -105,7 +105,7 @@ function pickPersona(s: AggregatedStats, subs: SubScores): Persona {
     return {
       name: "The Chain Explorer",
       tagline: "Every chain. Every protocol. No fear.",
-      summary: `You touched ${s.protocols.length} protocols across ${s.chainsUsed.length} chains and collected from ${s.nfts.collections} NFT collections. If it exists on-chain, you've probably clicked it.`,
+      summary: `You touched ${s.protocols.length} protocols across ${s.chainsUsed.length} chains and collected from ${s.nfts.collections} NFT collections. If it exists onchain, you've probably clicked it.`,
     };
   }
   if (subs.activity >= 85) {

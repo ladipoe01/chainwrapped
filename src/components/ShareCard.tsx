@@ -12,10 +12,11 @@ interface ShareCardProps {
 
 /**
  * The shareable poster, in the same visual system as the story:
- * flat warm-ink background, acid-lime score, one ghost "2026" behind it.
+ * black background, acid-lime score, one ghost "2026" behind it.
  * Styled with INLINE styles + hex/rgba colours only — html-to-image
  * snapshots this node to PNG, and exotic colour functions (oklch/lab)
  * do not survive the export. Keep it that way.
+ * Type is Archivo 900, matching the story's heavy display face.
  */
 export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
   function ShareCard({ stats, grade }, ref) {
@@ -29,9 +30,9 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
           borderRadius: 28,
           overflow: "hidden",
           position: "relative",
-          background: "#141210",
+          background: "#0A0B0D",
           color: "#FFFFFF",
-          fontFamily: "'Space Grotesk', 'Inter', system-ui, sans-serif",
+          fontFamily: "'Archivo', 'Inter', system-ui, sans-serif",
           padding: 28,
           display: "flex",
           flexDirection: "column",
@@ -51,7 +52,7 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
           <span
             style={{
               fontSize: 210,
-              fontWeight: 700,
+              fontWeight: 900,
               letterSpacing: "-0.02em",
               lineHeight: 1,
               whiteSpace: "nowrap",
@@ -87,15 +88,15 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
           <div style={{ marginTop: 34 }}>
             <div style={{ fontSize: 15, color: "rgba(255,255,255,0.85)" }}>Wallet Score</div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
-              <span style={{ fontSize: 96, fontWeight: 700, lineHeight: 1, color: "#C6F135" }}>
+              <span style={{ fontSize: 96, fontWeight: 900, lineHeight: 1, color: "#C6F135" }}>
                 {grade.score}
               </span>
               <span
                 style={{
                   fontSize: 40,
-                  fontWeight: 700,
+                  fontWeight: 900,
                   background: "#C6F135",
-                  color: "#141210",
+                  color: "#0A0B0D",
                   borderRadius: 14,
                   padding: "2px 12px",
                   lineHeight: 1.2,
@@ -154,7 +155,7 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
           </div>
 
           <div style={{ marginTop: 22, fontSize: 12, color: "rgba(255,255,255,0.5)", textAlign: "center" }}>
-            chainwrapped · your year on-chain
+            chainwrapped · your year onchain
           </div>
         </div>
       </div>

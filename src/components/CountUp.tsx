@@ -11,10 +11,11 @@ interface CountUpProps {
   className?: string;
 }
 
-/** Animated number that counts up with an ease-in-out curve. */
+/** Animated number that counts up with an ease-in-out curve.
+ * Default 2.6s — slow, so the count reads as a moment, not a flicker. */
 export function CountUp({
   to,
-  duration = 1200,
+  duration = 2600,
   decimals = 0,
   prefix = "",
   suffix = "",

@@ -1,14 +1,14 @@
 import type { CSSProperties } from "react";
 
 /**
- * The ChainWrapped visual system.
+ * The ChainWrapped visual system — black duotone.
  *
- * One flat colour per slide — no gradients. Each slide pairs its background
- * with the ink that reads on it (near-black on light colours, white on dark
- * ones) and a single accent colour that the kicker, bars and details pick up.
- * The family is warm and editorial (paper, ink, acid lime, BNB gold,
- * electric blue, hot pink) so the story feels like one designed object,
- * not sixteen random gradients.
+ * One flat colour per slide, no gradients. The story is black first:
+ * near-black backgrounds (#0A0B0D, git-wrapped's own page black) with a
+ * single accent colour per slide and white ink — black + accent is the
+ * whole palette, the "double colour" feel. The cover is the one loud
+ * exception, exactly like git-wrapped's: acid lime with black ink.
+ * Ghost outline words and the film grain stay, tuned for black.
  */
 export interface SlideTheme {
   /** flat slide background */
@@ -36,6 +36,8 @@ export interface SlideTheme {
 
 const INK = "#141210";
 const PAPER = "#FFFFFF";
+/** git-wrapped's page black — the story's base colour. */
+const BLACK = "#0A0B0D";
 
 const ON_DARK = {
   ink: PAPER,
@@ -65,24 +67,25 @@ export const LIME = "#C6F135";
 export const INK_HEX = INK;
 export const PAPER_HEX = "#F4EFE6";
 export const GOLD = "#F0B90B";
+export const BLACK_HEX = BLACK;
 
 export const SLIDE_THEMES: SlideTheme[] = [
-  { bg: LIME, accent: "#2B44F0", onAccent: "#FFFFFF", ghost: "2026", ...ON_LIGHT }, // 0 cover
-  { bg: "#141210", accent: LIME, onAccent: INK, ghost: "TXNS", ...ON_DARK }, // 1 transactions
-  { bg: PAPER_HEX, accent: "#FF6B4A", onAccent: "#FFFFFF", ghost: "GAS", ...ON_LIGHT }, // 2 fees
-  { bg: "#2B44F0", accent: LIME, onAccent: INK, ghost: "FLOW", ...ON_DARK }, // 3 volume
-  { bg: "#FF5C8A", accent: "#FFFFFF", onAccent: INK, ghost: "GRIND", ...ON_LIGHT }, // 4 most active
-  { bg: "#4A2FD6", accent: GOLD, onAccent: INK, ghost: "BAGS", ...ON_DARK }, // 5 top tokens
-  { bg: "#0E9F6E", accent: LIME, onAccent: INK, ghost: "ALPHA", ...ON_DARK }, // 6 best trade
-  { bg: "#D92B2B", accent: "#FFE3D3", onAccent: INK, ghost: "REKT", ...ON_DARK }, // 7 worst trade
-  { bg: "#6D28D9", accent: GOLD, onAccent: INK, ghost: "HODL", ...ON_DARK }, // 8 diamond hands
-  { bg: "#FF7A29", accent: INK, onAccent: "#FFFFFF", ghost: "JPEG", ...ON_LIGHT }, // 9 nfts
-  { bg: PAPER_HEX, accent: "#2B44F0", onAccent: "#FFFFFF", ghost: "MULTI", ...ON_LIGHT }, // 10 chains
-  { bg: "#0F766E", accent: "#14F195", onAccent: INK, ghost: "EDGE", ...ON_DARK }, // 11 win rate
-  { bg: GOLD, accent: INK, onAccent: "#FFFFFF", ghost: "ATH", ...ON_LIGHT }, // 12 peak
-  { bg: "#141210", accent: LIME, onAccent: INK, ghost: "GRADE", ...ON_DARK }, // 13 score
-  { bg: "#FF4D2E", accent: "#FFE9D6", onAccent: INK, ghost: "VIBE", ...ON_DARK }, // 14 persona
-  { bg: "#171412", accent: LIME, onAccent: INK, ghost: "SHARE", ...ON_DARK }, // 15 share
+  { bg: LIME, accent: INK, onAccent: LIME, ghost: "2026", ...ON_LIGHT }, // 0 cover — lime + black, like git-wrapped's cover
+  { bg: BLACK, accent: LIME, onAccent: INK, ghost: "TXNS", ...ON_DARK }, // 1 transactions
+  { bg: BLACK, accent: "#FF6B4A", onAccent: "#FFFFFF", ghost: "GAS", ...ON_DARK }, // 2 fees
+  { bg: BLACK, accent: "#2B44F0", onAccent: "#FFFFFF", ghost: "FLOW", ...ON_DARK }, // 3 volume
+  { bg: BLACK, accent: "#FF5C8A", onAccent: "#FFFFFF", ghost: "GRIND", ...ON_DARK }, // 4 most active
+  { bg: BLACK, accent: GOLD, onAccent: INK, ghost: "BAGS", ...ON_DARK }, // 5 top tokens
+  { bg: BLACK, accent: "#2BD96B", onAccent: INK, ghost: "ALPHA", ...ON_DARK }, // 6 best trade
+  { bg: BLACK, accent: "#FF4D2E", onAccent: "#FFFFFF", ghost: "REKT", ...ON_DARK }, // 7 worst trade
+  { bg: BLACK, accent: "#A78BFA", onAccent: INK, ghost: "HODL", ...ON_DARK }, // 8 diamond hands
+  { bg: BLACK, accent: "#FF7A29", onAccent: INK, ghost: "JPEG", ...ON_DARK }, // 9 nfts
+  { bg: BLACK, accent: "#14F195", onAccent: INK, ghost: "MULTI", ...ON_DARK }, // 10 chains
+  { bg: BLACK, accent: "#38BDF8", onAccent: INK, ghost: "EDGE", ...ON_DARK }, // 11 win rate
+  { bg: BLACK, accent: GOLD, onAccent: INK, ghost: "ATH", ...ON_DARK }, // 12 peak
+  { bg: BLACK, accent: LIME, onAccent: INK, ghost: "GRADE", ...ON_DARK }, // 13 score
+  { bg: BLACK, accent: "#FF5C8A", onAccent: "#FFFFFF", ghost: "VIBE", ...ON_DARK }, // 14 persona
+  { bg: BLACK, accent: LIME, onAccent: INK, ghost: "SHARE", ...ON_DARK }, // 15 share
 ];
 
 /** CSS custom properties for one slide's theme, set on the slide root. */

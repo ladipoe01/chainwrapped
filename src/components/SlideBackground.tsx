@@ -63,7 +63,7 @@ export const SlideBackground = memo(function SlideBackground({
           {/* ghost outline word — cropped by the frame, static */}
           <div className="absolute inset-0 flex items-center justify-center">
             <span
-              className="font-display whitespace-nowrap font-bold"
+              className="font-display whitespace-nowrap font-black"
               style={{
                 fontSize: 190,
                 letterSpacing: "-0.02em",
