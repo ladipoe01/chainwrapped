@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider, THEME_SCRIPT } from "@/lib/theme-mode";
 
 /**
  * Display face: Archivo at 900 — the same heavy grotesque git-wrapped.com
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "ChainWrapped — Your Year Onchain",
   description:
-    "Paste a wallet, get your year onchain Wrapped style: graded stats, a Wallet Score, a persona and a shareable poster. BSC, Ethereum and Solana.",
+    "Paste a wallet, get your year onchain Wrapped style: graded stats, a Wallet Score, a persona and a shareable poster. BSC, Ethereum, Solana and every major EVM chain.",
   icons: { icon: "/favicon.svg" },
   openGraph: {
     type: "website",
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     siteName: "ChainWrapped",
     title: "ChainWrapped — Your Year Onchain",
     description:
-      "Paste a wallet, get your year onchain Wrapped style: graded stats, a Wallet Score, a persona and a shareable poster. BSC, Ethereum and Solana.",
+      "Paste a wallet, get your year onchain Wrapped style: graded stats, a Wallet Score, a persona and a shareable poster. BSC, Ethereum, Solana and every major EVM chain.",
     images: [
       {
         url: "/og.png",
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ChainWrapped — Your Year Onchain",
     description:
-      "Paste a wallet, get your year onchain Wrapped style: graded stats, a Wallet Score, a persona and a shareable poster. BSC, Ethereum and Solana.",
+      "Paste a wallet, get your year onchain Wrapped style: graded stats, a Wallet Score, a persona and a shareable poster. BSC, Ethereum, Solana and every major EVM chain.",
     images: ["/og.png"],
   },
 };
@@ -67,9 +68,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${archivo.variable} ${jetbrainsMono.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#F4EFE6] font-sans text-[#141210]">{children}</body>
+      <head>
+        {/* Apply the saved/system theme before first paint — no flash. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className="min-h-full bg-[#F4EFE6] font-sans text-[#141210] dark:bg-[#0A0B0D] dark:text-white">
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

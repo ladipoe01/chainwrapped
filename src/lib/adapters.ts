@@ -39,7 +39,8 @@ export class MockAdapter implements ChainAdapter {
   }
 }
 
-export const ADAPTERS: Record<ChainId, ChainAdapter> = {
+/** Mock adapters exist only for the demo wallet's three chains. */
+export const ADAPTERS: Partial<Record<ChainId, ChainAdapter>> = {
   bsc: new MockAdapter("bsc"),
   ethereum: new MockAdapter("ethereum"),
   solana: new MockAdapter("solana"),
@@ -53,7 +54,11 @@ export async function loadWalletYear(
   const wanted: ChainId[] =
     filter === "all" ? ["bsc", "ethereum", "solana"] : [filter];
   const stats = await Promise.all(
-    wanted.map((id) => ADAPTERS[id].getYearStats(wallet.address, wallet.year)),
+    wanted.map((id) => {
+      const adapter = ADAPTERS[id];
+      if (!adapter) throw new Error(`No mock data for chain ${id}`);
+      return adapter.getYearStats(wallet.address, wallet.year);
+    }),
   );
   return aggregate(wallet, stats);
 }
@@ -137,9 +142,9 @@ export function aggregate(wallet: WalletYear, stats: ChainStats[]): AggregatedSt
   const label =
     stats.length === 1
       ? CHAINS[stats[0].chain].name
-      : stats.length === 3
-        ? "All chains"
-        : stats.map((s) => CHAINS[s.chain].short).join(" + ");
+      : stats.length === 2
+        ? stats.map((s) => CHAINS[s.chain].short).join(" + ")
+        : "All chains";
 
   return {
     label,

@@ -1,7 +1,8 @@
 "use client";
 
 import { memo } from "react";
-import { SLIDE_THEMES } from "@/lib/theme";
+import { getSlideThemes } from "@/lib/theme";
+import { useTheme } from "@/lib/theme-mode";
 import { BG_FADE_MS, EASE_IN_OUT_CSS } from "@/lib/motion";
 
 /**
@@ -47,6 +48,11 @@ export const SlideBackground = memo(function SlideBackground({
 }: {
   index: number;
 }) {
+  // Theme-aware: light mode swaps the black slide backgrounds for warm
+  // paper (same accents). Context changes re-render memo components,
+  // so the backgrounds follow the toggle.
+  const { mode } = useTheme();
+  const SLIDE_THEMES = getSlideThemes(mode);
   return (
     <div className="absolute inset-0" aria-hidden>
       {SLIDE_THEMES.map((t, i) => (

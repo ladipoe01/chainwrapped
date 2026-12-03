@@ -4,6 +4,7 @@ import { forwardRef } from "react";
 import type { AggregatedStats } from "@/lib/types";
 import type { WalletGrade } from "@/lib/grading";
 import { shortAddress } from "@/lib/mockData";
+import { useTheme } from "@/lib/theme-mode";
 
 interface ShareCardProps {
   stats: AggregatedStats;
@@ -11,8 +12,9 @@ interface ShareCardProps {
 }
 
 /**
- * The shareable poster, in the same visual system as the story:
- * black background, amber score, one ghost "2026" behind it.
+ * The shareable poster, in the same visual system as the story.
+ * Follows the active theme — black duotone in dark mode, warm paper in
+ * light mode — with the amber score in both.
  * Styled with INLINE styles + hex/rgba colours only — html-to-image
  * snapshots this node to PNG, and exotic colour functions (oklch/lab)
  * do not survive the export. Keep it that way.
@@ -20,6 +22,15 @@ interface ShareCardProps {
  */
 export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
   function ShareCard({ stats, grade }, ref) {
+    const { mode } = useTheme();
+    const dark = mode === "dark";
+    const bg = dark ? "#0A0B0D" : "#F4EFE6";
+    const ink = dark ? "#FFFFFF" : "#141210";
+    const ink85 = dark ? "rgba(255,255,255,0.85)" : "rgba(20,18,16,0.85)";
+    const ink70 = dark ? "rgba(255,255,255,0.7)" : "rgba(20,18,16,0.7)";
+    const ink50 = dark ? "rgba(255,255,255,0.5)" : "rgba(20,18,16,0.5)";
+    const ghost = dark ? "rgba(255,255,255,0.06)" : "rgba(20,18,16,0.07)";
+    const cardBg = dark ? "rgba(255,255,255,0.08)" : "rgba(20,18,16,0.08)";
     const topToken = stats.topTokens[0];
     return (
       <div
@@ -30,8 +41,8 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
           borderRadius: 28,
           overflow: "hidden",
           position: "relative",
-          background: "#0A0B0D",
-          color: "#FFFFFF",
+          background: bg,
+          color: ink,
           fontFamily: "'Archivo', 'Inter', system-ui, sans-serif",
           padding: 28,
           display: "flex",
@@ -56,7 +67,7 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
               letterSpacing: "-0.02em",
               lineHeight: 1,
               whiteSpace: "nowrap",
-              color: "rgba(255,255,255,0.06)",
+              color: ghost,
               transform: "rotate(-8deg)",
             }}
           >
@@ -81,12 +92,12 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
           <div style={{ fontSize: 13, letterSpacing: 3, fontWeight: 700, color: "#FFB020" }}>
             CHAINWRAPPED · 2026
           </div>
-          <div style={{ fontSize: 13, marginTop: 6, color: "rgba(255,255,255,0.7)" }}>
+          <div style={{ fontSize: 13, marginTop: 6, color: ink70 }}>
             {shortAddress(stats.address)} · {stats.label}
           </div>
 
           <div style={{ marginTop: 34 }}>
-            <div style={{ fontSize: 15, color: "rgba(255,255,255,0.85)" }}>Wallet Score</div>
+            <div style={{ fontSize: 15, color: ink85 }}>Wallet Score</div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
               <span style={{ fontSize: 96, fontWeight: 900, lineHeight: 1, color: "#FFB020" }}>
                 {grade.score}
@@ -105,10 +116,10 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
                 {grade.letter}
               </span>
             </div>
-            <div style={{ fontSize: 24, fontWeight: 700, marginTop: 10, color: "#FFFFFF" }}>
+            <div style={{ fontSize: 24, fontWeight: 700, marginTop: 10, color: ink }}>
               {grade.persona.name}
             </div>
-            <div style={{ fontSize: 14, color: "rgba(255,255,255,0.85)" }}>{grade.persona.tagline}</div>
+            <div style={{ fontSize: 14, color: ink85 }}>{grade.persona.tagline}</div>
           </div>
 
           <div
@@ -139,7 +150,7 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
               <div
                 key={s.label}
                 style={{
-                  background: "rgba(255,255,255,0.08)",
+                  background: cardBg,
                   borderRadius: 14,
                   padding: "12px 14px",
                 }}
@@ -147,14 +158,14 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
                 <div style={{ fontSize: 11, color: "rgba(255,176,32,0.85)", letterSpacing: 1 }}>
                   {s.label.toUpperCase()}
                 </div>
-                <div style={{ fontSize: 22, fontWeight: 700, marginTop: 2, color: "#FFFFFF" }}>
+                <div style={{ fontSize: 22, fontWeight: 700, marginTop: 2, color: ink }}>
                   {s.value}
                 </div>
               </div>
             ))}
           </div>
 
-          <div style={{ marginTop: 22, fontSize: 12, color: "rgba(255,255,255,0.5)", textAlign: "center" }}>
+          <div style={{ marginTop: 22, fontSize: 12, color: ink50, textAlign: "center" }}>
             chainwrapped · your year onchain
           </div>
         </div>

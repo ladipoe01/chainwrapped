@@ -6,7 +6,8 @@ import { CHAINS } from "@/lib/types";
 import type { WalletGrade } from "@/lib/grading";
 import { CountUp } from "./CountUp";
 import { shortAddress } from "@/lib/mockData";
-import { SLIDE_THEMES, slideVars } from "@/lib/theme";
+import { SLIDE_THEMES, getSlideThemes, slideVars } from "@/lib/theme";
+import { useTheme } from "@/lib/theme-mode";
 import { EASE_IN_OUT } from "@/lib/motion";
 
 export const SLIDE_COUNT = 16;
@@ -134,7 +135,8 @@ interface SlideProps {
 }
 
 export function Slide({ index, stats, grade, shareCard, onDownload, onReplay, onShare, shareCopied }: SlideProps) {
-  const theme = SLIDE_THEMES[index];
+  const { mode } = useTheme();
+  const theme = getSlideThemes(mode)[index];
   switch (index) {
     case 0:
       return (

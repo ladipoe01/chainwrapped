@@ -8,7 +8,8 @@ import type { WalletGrade } from "@/lib/grading";
 import { ShareCard } from "./ShareCard";
 import { SlideBackground } from "./SlideBackground";
 import { SLIDE_COUNT, Slide } from "./slides";
-import { SLIDE_THEMES } from "@/lib/theme";
+import { getSlideThemes } from "@/lib/theme";
+import { ThemeToggle, useTheme } from "@/lib/theme-mode";
 import { EASE_IN_OUT } from "@/lib/motion";
 
 /** Auto-advance pacing (ms per slide) — 8s, in git-wrapped's own range
@@ -41,6 +42,7 @@ export function StoryPlayer({
   const [downloading, setDownloading] = useState(false);
   const [copied, setCopied] = useState(false);
   const shareRef = useRef<HTMLDivElement>(null);
+  const { mode } = useTheme();
 
   const isSample = sampleChains.some((c) => stats.chainIds.includes(c));
 
@@ -72,7 +74,7 @@ export function StoryPlayer({
   const indexRef = useRef(index);
   indexRef.current = index;
 
-  const theme = SLIDE_THEMES[index];
+  const theme = getSlideThemes(mode)[index];
 
   const goTo = useCallback((next: number) => {
     setIndex(Math.max(0, Math.min(SLIDE_COUNT - 1, next)));
@@ -208,6 +210,13 @@ export function StoryPlayer({
                   Sample data
                 </span>
               )}
+              <span
+                onPointerDown={(e) => e.stopPropagation()}
+                onPointerUp={(e) => e.stopPropagation()}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <ThemeToggle className="!h-8 !w-8 border-0" />
+              </span>
               <button
               onClick={(e) => {
                 e.stopPropagation();

@@ -13,6 +13,10 @@ import type { CSSProperties } from "react";
  * lives in the warm amber → gold → ember → coral spectrum, so the
  * whole story reads as one product. The cover is amber on black ink —
  * our loud exception, not theirs.
+ *
+ * LIGHT MODE: the same accents, but slide backgrounds go paper
+ * (#F4EFE6) with black ink — the landing's warm paper feel, carried
+ * into the story. The cover stays amber in both modes.
  */
 export interface SlideTheme {
   /** flat slide background */
@@ -111,4 +115,21 @@ export function slideVars(t: SlideTheme): CSSProperties {
     "--track": t.track,
     "--card": t.card,
   } as CSSProperties;
+}
+
+export type ThemeMode = "light" | "dark";
+
+/**
+ * Slide themes per UI mode. Dark is the original black duotone.
+ * Light keeps every slide's accent but swaps the black backgrounds for
+ * warm paper with black ink — the landing's paper feel, inside the story.
+ * The amber cover is identical in both modes.
+ */
+export function getSlideThemes(mode: ThemeMode): SlideTheme[] {
+  if (mode === "dark") return SLIDE_THEMES;
+  return SLIDE_THEMES.map((t, i) =>
+    i === 0
+      ? t
+      : { ...t, bg: PAPER_HEX, ...ON_LIGHT },
+  );
 }

@@ -1,7 +1,7 @@
 import { aggregate } from "@/lib/adapters";
 import { gradeWallet } from "@/lib/grading";
 import { detectAddressKind, getWalletYear } from "@/lib/realStats";
-import type { ChainFilter, ChainId } from "@/lib/types";
+import { ALL_CHAIN_IDS, type ChainFilter, type ChainId } from "@/lib/types";
 
 export const maxDuration = 60;
 
@@ -207,11 +207,11 @@ async function WalletCard(address: string, chainParam: string) {
   try {
     const year = await getWalletYear(address);
     const filter: ChainFilter =
-      chainParam === "all" || chainParam === "bsc" || chainParam === "ethereum" || chainParam === "solana"
-        ? chainParam
+      chainParam === "all" || (ALL_CHAIN_IDS as string[]).includes(chainParam)
+        ? (chainParam as ChainFilter)
         : "all";
     const wanted: ChainId[] =
-      filter === "all" ? ["bsc", "ethereum", "solana"] : [filter];
+      filter === "all" ? [...ALL_CHAIN_IDS] : [filter];
     const stats = aggregate(
       { year: 2026, address, chains: [] },
       year.chains.filter((c) => wanted.includes(c.chain)),

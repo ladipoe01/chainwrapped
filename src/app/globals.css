@@ -1,9 +1,21 @@
 @import "tailwindcss";
 
+/** Tailwind v4 dark variant, driven by the data-theme attribute the
+    pre-paint script sets (light/dark toggle, system preference first). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme inline {
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
   --font-mono: var(--font-mono);
+}
+
+:root {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 html,
@@ -12,7 +24,13 @@ body {
   color: #141210;
 }
 
-/* Slim, dark scrollbars for the story frame on desktop */
+[data-theme="dark"] html,
+[data-theme="dark"] body {
+  background: #0a0b0d;
+  color: #ffffff;
+}
+
+/* Slim scrollbars for the story frame on desktop */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -20,8 +38,11 @@ body {
   background: rgba(0, 0, 0, 0.2);
   border-radius: 8px;
 }
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+}
 
 ::selection {
-  background: #FFB020;
+  background: #ffb020;
   color: #141210;
 }

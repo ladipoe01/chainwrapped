@@ -4,9 +4,10 @@ import { useState } from "react";
 import { aggregate, loadWalletYear } from "@/lib/adapters";
 import { gradeWallet, type WalletGrade } from "@/lib/grading";
 import { DEMO_WALLET, shortAddress } from "@/lib/mockData";
+import { ALL_CHAIN_IDS } from "@/lib/types";
 import type { AggregatedStats, ChainId, ChainStats } from "@/lib/types";
 
-const CHAIN_IDS: ChainId[] = ["bsc", "ethereum", "solana"];
+const CHAIN_IDS: ChainId[] = ALL_CHAIN_IDS;
 
 function isValidAddress(a: string): boolean {
   return /^0x[0-9a-fA-F]{40}$/.test(a) || /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a);
@@ -105,15 +106,15 @@ export function HeadToHead() {
     : [];
 
   return (
-    <section className="relative z-10 border-t border-black/10">
+    <section className="relative z-10 border-t border-black/10 dark:border-white/10">
       <div className="mx-auto w-full max-w-3xl px-5 py-12 sm:px-6 sm:py-16">
-        <p className="text-center font-mono text-[11px] font-bold uppercase tracking-[0.35em] text-black/50">
+        <p className="text-center font-mono text-[11px] font-bold uppercase tracking-[0.35em] text-black/50 dark:text-white/50">
           Head to Head
         </p>
-        <h2 className="font-display mt-3 text-center text-4xl font-black leading-[1.02] tracking-[-0.03em] text-[#141210] sm:text-5xl">
+        <h2 className="font-display mt-3 text-center text-4xl font-black leading-[1.02] tracking-[-0.03em] text-[#141210] dark:text-white sm:text-5xl">
           Put your 2026 next to a friend&apos;s.
         </h2>
-        <p className="mx-auto mt-3 max-w-md text-center text-base leading-snug text-black/65">
+        <p className="mx-auto mt-3 max-w-md text-center text-base leading-snug text-black/65 dark:text-white/65">
           Transactions, volume, gas and score. Winner takes the year.
         </p>
 
@@ -133,9 +134,9 @@ export function HeadToHead() {
               placeholder="Your wallet address"
               spellCheck={false}
               autoComplete="off"
-              className="w-full min-w-0 flex-1 rounded-full border-2 border-black bg-white px-6 py-4 text-base font-semibold text-[#141210] placeholder:text-black/40 focus:outline-none focus:ring-4 focus:ring-[#FFB020]/40"
+              className="w-full min-w-0 flex-1 rounded-full border-2 border-black dark:border-white bg-white dark:bg-white/10 px-6 py-4 text-base font-semibold text-[#141210] dark:text-white placeholder:text-black/40 dark:placeholder:text-white/40 focus:outline-none focus:ring-4 focus:ring-[#FFB020]/40"
             />
-            <span className="font-display shrink-0 text-xl font-black italic text-black/60">vs</span>
+            <span className="font-display shrink-0 text-xl font-black italic text-black/60 dark:text-white/60">vs</span>
             <input
               value={b}
               onChange={(e) => {
@@ -148,28 +149,28 @@ export function HeadToHead() {
               placeholder="Their wallet address"
               spellCheck={false}
               autoComplete="off"
-              className="w-full min-w-0 flex-1 rounded-full border-2 border-black bg-white px-6 py-4 text-base font-semibold text-[#141210] placeholder:text-black/40 focus:outline-none focus:ring-4 focus:ring-[#FFB020]/40"
+              className="w-full min-w-0 flex-1 rounded-full border-2 border-black dark:border-white bg-white dark:bg-white/10 px-6 py-4 text-base font-semibold text-[#141210] dark:text-white placeholder:text-black/40 dark:placeholder:text-white/40 focus:outline-none focus:ring-4 focus:ring-[#FFB020]/40"
             />
           </div>
           <div className="mt-4 flex justify-center">
             <button
               onClick={compare}
               disabled={loading}
-              className="font-display rounded-full bg-[#141210] px-10 py-4 text-lg font-black text-[#FFB020] shadow-[0_8px_40px_rgba(20,18,16,0.3)] transition hover:brightness-110 active:scale-95 disabled:opacity-60"
+              className="font-display rounded-full bg-[#141210] px-10 py-4 dark:bg-[#FFB020] dark:text-black text-lg font-black text-[#FFB020] shadow-[0_8px_40px_rgba(20,18,16,0.3)] transition hover:brightness-110 active:scale-95 disabled:opacity-60"
             >
               {loading ? "Comparing…" : "Compare →"}
             </button>
           </div>
-          <p className="mt-3 text-center text-xs font-medium text-black/45">
+          <p className="mt-3 text-center text-xs font-medium text-black/45 dark:text-white/50">
             Leave an input empty and the demo wallet steps in for that side.
           </p>
-          {error && <p className="mt-2 text-center text-sm font-bold text-red-700">{error}</p>}
+          {error && <p className="mt-2 text-center text-sm font-bold text-red-700 dark:text-red-400">{error}</p>}
         </div>
 
         {/* results */}
         {result && (
-          <div className="mt-10 overflow-hidden rounded-3xl border-2 border-black bg-white">
-            <div className="grid grid-cols-[1fr_auto_auto] items-center gap-2 border-b-2 border-black bg-[#141210] px-4 py-3 sm:px-6">
+          <div className="mt-10 overflow-hidden rounded-3xl border-2 border-black dark:border-white bg-white dark:bg-white/10">
+            <div className="grid grid-cols-[1fr_auto_auto] items-center gap-2 border-b-2 border-black bg-[#141210] px-4 py-3 dark:border-white/20 sm:px-6">
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-white/60">
                 2026 · All chains
               </span>
@@ -187,19 +188,19 @@ export function HeadToHead() {
               return (
                 <div
                   key={r.label}
-                  className="grid grid-cols-[1fr_auto_auto] items-center gap-2 border-b border-black/10 px-4 py-3 last:border-b-0 sm:px-6"
+                  className="grid grid-cols-[1fr_auto_auto] items-center gap-2 border-b border-black/10 dark:border-white/10 px-4 py-3 last:border-b-0 sm:px-6"
                 >
-                  <span className="text-sm font-bold text-black/70 sm:text-base">{r.label}</span>
+                  <span className="text-sm font-bold text-black/70 dark:text-white/70 sm:text-base">{r.label}</span>
                   <span
                     className={`min-w-[92px] rounded-full px-3 py-1.5 text-center text-sm font-black tabular-nums sm:min-w-[110px] sm:text-base ${
-                      !tie && aWins ? "bg-[#FFB020] text-black" : "text-black/80"
+                      !tie && aWins ? "bg-[#FFB020] text-black" : "text-black/80 dark:text-white/80"
                     }`}
                   >
                     {r.format(r.a)}
                   </span>
                   <span
                     className={`min-w-[92px] rounded-full px-3 py-1.5 text-center text-sm font-black tabular-nums sm:min-w-[110px] sm:text-base ${
-                      !tie && bWins ? "bg-[#FFB020] text-black" : "text-black/80"
+                      !tie && bWins ? "bg-[#FFB020] text-black" : "text-black/80 dark:text-white/80"
                     }`}
                   >
                     {r.format(r.b)}
@@ -207,8 +208,8 @@ export function HeadToHead() {
                 </div>
               );
             })}
-            <div className="flex flex-wrap items-center justify-center gap-2 bg-black/5 px-4 py-4">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-black/50">
+            <div className="flex flex-wrap items-center justify-center gap-2 bg-black/5 dark:bg-white/10 px-4 py-4">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-black/50 dark:text-white/50">
                 Personas
               </span>
               <span className="rounded-full bg-black px-3 py-1 text-xs font-bold text-[#FFB020]">
@@ -219,7 +220,7 @@ export function HeadToHead() {
               </span>
             </div>
             {(result[0].bscSample || result[1].bscSample) && (
-              <p className="bg-black/5 px-4 py-3 text-center text-xs font-bold text-black/60">
+              <p className="bg-black/5 dark:bg-white/10 px-4 py-3 text-center text-xs font-bold text-black/60 dark:text-white/60">
                 Sample data · BSC figures for{" "}
                 {[result[0], result[1]]
                   .filter((s) => s.bscSample)
