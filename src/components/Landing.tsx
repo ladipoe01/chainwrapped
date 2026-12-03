@@ -54,6 +54,15 @@ export default function Landing({
       the chains that wallet is actually active on, most active first */
   const [filters, setFilters] = useState<{ id: ChainFilter; label: string }[]>(DEMO_FILTERS);
   const [activeChains, setActiveChains] = useState<ChainId[]>([]);
+  const chipRowRef = useRef<HTMLDivElement>(null);
+
+  // Keep the selected chip visible: the row scrolls on mobile, and a
+  // filter change must never leave the active chip hidden off-screen.
+  useEffect(() => {
+    chipRowRef.current
+      ?.querySelector<HTMLElement>("[data-selected]")
+      ?.scrollIntoView({ inline: "nearest", block: "nearest" });
+  }, [filter, filters]);
   const [address, setAddress] = useState(initialAddress);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -262,7 +271,10 @@ export default function Landing({
           <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-black/50 dark:text-white/50">
             Pick your chains
           </p>
-          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:justify-center sm:overflow-visible">
+          <div
+            ref={chipRowRef}
+            className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:justify-center sm:overflow-visible"
+          >
             {filters.map((f) => {
               const active = filter === f.id;
               const color =
@@ -273,6 +285,7 @@ export default function Landing({
                 <button
                   key={f.id}
                   onClick={() => setFilter(f.id)}
+                  data-selected={active || undefined}
                   className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold transition active:scale-95 ${
                     active
                       ? "text-black"
