@@ -291,7 +291,7 @@ export default function Landing({
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0, transition: { delay: 0.6, duration: 0.9, ease: EASE_IN_OUT } }}
-          className="mt-7"
+          className="mt-7 w-full"
         >
           <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-black/50 dark:text-white/50">
             Pick your chains
