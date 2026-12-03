@@ -6,7 +6,10 @@ import { toPng } from "html-to-image";
 import type { AggregatedStats } from "@/lib/types";
 import type { WalletGrade } from "@/lib/grading";
 import { ShareCard } from "./ShareCard";
-import { SLIDE_COUNT, SLIDE_GRADIENTS, Slide } from "./slides";
+import { SlideBackground } from "./SlideBackground";
+import { SLIDE_COUNT, Slide } from "./slides";
+import { SLIDE_THEMES } from "@/lib/theme";
+import { EASE_IN_OUT } from "@/lib/motion";
 
 const SLIDE_MS = 6000;
 
@@ -27,6 +30,8 @@ export function StoryPlayer({ stats, grade, onExit }: StoryPlayerProps) {
   pausedRef.current = paused;
   const indexRef = useRef(index);
   indexRef.current = index;
+
+  const theme = SLIDE_THEMES[index];
 
   const goTo = useCallback((next: number) => {
     setIndex(Math.max(0, Math.min(SLIDE_COUNT - 1, next)));
@@ -118,39 +123,29 @@ export function StoryPlayer({ stats, grade, onExit }: StoryPlayerProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black">
       <div
-        className="relative h-[100dvh] w-full max-w-[430px] overflow-hidden md:h-[860px] md:rounded-[2.5rem] md:border md:border-white/10 md:shadow-[0_0_80px_rgba(124,58,237,0.35)]"
+        className="relative h-[100dvh] w-full max-w-[430px] overflow-hidden md:h-[860px] md:rounded-[2.5rem] md:border md:border-white/10 md:shadow-[0_0_90px_rgba(0,0,0,0.6)]"
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerLeave={() => setPaused(false)}
       >
-        {/* Animated gradient background per slide */}
-        <AnimatePresence>
-          <motion.div
-            key={index}
-            className="absolute inset-0"
-            style={{ background: SLIDE_GRADIENTS[index] }}
-            initial={{ opacity: 0, scale: 1.06 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-          />
-        </AnimatePresence>
+        {/* Static layered backgrounds — one flat colour per slide, crossfading
+            on slide change only. Memoized on `index`: the 60fps progress
+            timer and count-ups above never re-render this layer. */}
+        <SlideBackground index={index} />
 
-        {/* soft light blobs */}
-        <div className="pointer-events-none absolute -left-20 top-1/3 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
-        <div className="pointer-events-none absolute -right-16 bottom-1/4 h-56 w-56 rounded-full bg-black/20 blur-3xl" />
-
-        {/* Progress bars + exit */}
+        {/* Progress bars + exit — ink follows the slide's theme */}
         <div className="absolute inset-x-0 top-0 z-20 px-3 pt-3">
           <div className="flex gap-1.5">
             {Array.from({ length: SLIDE_COUNT }).map((_, i) => (
               <div
                 key={i}
-                className="h-1 flex-1 overflow-hidden rounded-full bg-white/30"
+                className="h-1 flex-1 overflow-hidden rounded-full"
+                style={{ backgroundColor: theme.track }}
               >
                 <div
-                  className="h-full rounded-full bg-white"
+                  className="h-full rounded-full"
                   style={{
+                    backgroundColor: theme.ink,
                     width: `${
                       i < index ? 100 : i === index ? progress * 100 : 0
                     }%`,
@@ -160,7 +155,10 @@ export function StoryPlayer({ stats, grade, onExit }: StoryPlayerProps) {
             ))}
           </div>
           <div className="mt-3 flex items-center justify-between px-1">
-            <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-white/80">
+            <span
+              className="text-[11px] font-bold uppercase tracking-[0.25em]"
+              style={{ color: theme.ink, opacity: 0.8 }}
+            >
               Chainwrapped · {stats.label}
             </span>
             <button
@@ -171,23 +169,24 @@ export function StoryPlayer({ stats, grade, onExit }: StoryPlayerProps) {
               onPointerDown={(e) => e.stopPropagation()}
               onPointerUp={(e) => e.stopPropagation()}
               aria-label="Close story"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-black/30 text-lg font-bold text-white transition active:scale-90"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-lg font-bold transition active:scale-90"
+              style={{ backgroundColor: theme.card, color: theme.ink }}
             >
               ×
             </button>
           </div>
         </div>
 
-        {/* Slide content */}
+        {/* Slide content — one smooth ease-in-out glide per change */}
         <div className="absolute inset-0 z-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={index}
               className="h-full w-full"
-              initial={{ opacity: 0, x: 60 }}
+              initial={{ opacity: 0, x: 48 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -60 }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              exit={{ opacity: 0, x: -48 }}
+              transition={{ duration: 0.55, ease: EASE_IN_OUT }}
             >
               <Slide
                 index={index}

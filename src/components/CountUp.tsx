@@ -11,7 +11,7 @@ interface CountUpProps {
   className?: string;
 }
 
-/** Animated number that counts up with an ease-out curve. */
+/** Animated number that counts up with an ease-in-out curve. */
 export function CountUp({
   to,
   duration = 1200,
@@ -27,7 +27,9 @@ export function CountUp({
     const start = performance.now();
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
+      // ease-in-out cubic: slow at both ends, fast in the middle
+      const eased =
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       setValue(to * eased);
       if (t < 1) raf.current = requestAnimationFrame(tick);
     };
@@ -41,7 +43,7 @@ export function CountUp({
   });
 
   return (
-    <span className={className}>
+    <span className={`tabular-nums ${className ?? ""}`}>
       {prefix}
       {formatted}
       {suffix}

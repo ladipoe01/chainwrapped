@@ -3,12 +3,13 @@
 @theme inline {
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
 }
 
 html,
 body {
-  background: #0a0a0f;
-  color: #ffffff;
+  background: #f4efe6;
+  color: #141210;
 }
 
 /* Slim, dark scrollbars for the story frame on desktop */
@@ -16,11 +17,11 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.2);
   border-radius: 8px;
 }
 
 ::selection {
-  background: #7c3aed;
-  color: #fff;
+  background: #c6f135;
+  color: #141210;
 }

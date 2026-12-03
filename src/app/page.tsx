@@ -7,6 +7,7 @@ import { loadWalletYear } from "@/lib/adapters";
 import { gradeWallet, type WalletGrade } from "@/lib/grading";
 import { DEMO_WALLET, shortAddress } from "@/lib/mockData";
 import { CHAINS, type AggregatedStats, type ChainFilter } from "@/lib/types";
+import { EASE_IN_OUT } from "@/lib/motion";
 
 const FILTERS: { id: ChainFilter; label: string }[] = [
   { id: "all", label: "All chains" },
@@ -35,24 +36,27 @@ export default function Home() {
   };
 
   return (
-    <main className="relative min-h-dvh overflow-hidden bg-[#0A0A0F]">
-      {/* backdrop glow */}
-      <div className="pointer-events-none absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-violet-600/30 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-0 right-0 h-80 w-80 rounded-full bg-pink-600/20 blur-[120px]" />
+    <main className="relative min-h-dvh overflow-hidden bg-[#F4EFE6]">
+      {/* lime 2026 sticker */}
+      <div className="pointer-events-none absolute right-[8%] top-10 hidden rotate-6 rounded-2xl bg-[#C6F135] px-4 py-3 shadow-[4px_4px_0_#141210] sm:block">
+        <span className="font-display text-2xl font-bold tracking-tight text-[#141210]">
+          2026
+        </span>
+      </div>
 
       <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-2xl flex-col items-center justify-center px-6 py-14 text-center">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-[11px] font-bold uppercase tracking-[0.35em] text-white/50"
+          animate={{ opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE_IN_OUT } }}
+          className="font-mono text-[11px] font-bold uppercase tracking-[0.35em] text-black/50"
         >
           Your year on-chain · 2026
         </motion.p>
 
         <motion.h1
           initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0, transition: { delay: 0.08 } }}
-          className="font-display mt-4 bg-gradient-to-r from-violet-400 via-pink-400 to-amber-300 bg-clip-text text-[64px] font-black leading-[0.95] tracking-tight text-transparent sm:text-[84px]"
+          animate={{ opacity: 1, y: 0, transition: { delay: 0.08, duration: 0.55, ease: EASE_IN_OUT } }}
+          className="font-display mt-4 text-[64px] font-bold leading-[0.95] tracking-[-0.03em] text-[#141210] sm:text-[84px]"
         >
           Chain
           <br />
@@ -61,8 +65,8 @@ export default function Home() {
 
         <motion.p
           initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0, transition: { delay: 0.16 } }}
-          className="mt-5 max-w-md text-lg leading-snug text-white/70"
+          animate={{ opacity: 1, y: 0, transition: { delay: 0.16, duration: 0.55, ease: EASE_IN_OUT } }}
+          className="mt-5 max-w-md text-lg leading-snug text-black/65"
         >
           Every swap, every mint, every chain — your wallet&apos;s year as a
           story. Graded, with a persona and a poster to share.
@@ -71,20 +75,20 @@ export default function Home() {
         {/* demo wallet */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0, transition: { delay: 0.24 } }}
-          className="mt-8 flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white/80"
+          animate={{ opacity: 1, y: 0, transition: { delay: 0.24, duration: 0.55, ease: EASE_IN_OUT } }}
+          className="mt-8 flex items-center gap-2 rounded-full border border-black/15 bg-black/5 px-4 py-2 text-sm font-semibold text-black/70"
         >
-          <span className="h-2 w-2 rounded-full bg-emerald-400" />
+          <span className="h-2 w-2 rounded-full bg-emerald-500" />
           Demo wallet {shortAddress(DEMO_WALLET.address)}
         </motion.div>
 
         {/* chain switcher */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0, transition: { delay: 0.32 } }}
+          animate={{ opacity: 1, y: 0, transition: { delay: 0.32, duration: 0.55, ease: EASE_IN_OUT } }}
           className="mt-8"
         >
-          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-white/50">
+          <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-black/50">
             Pick your chains
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -99,7 +103,9 @@ export default function Home() {
                   key={f.id}
                   onClick={() => setFilter(f.id)}
                   className={`rounded-full px-4 py-2 text-sm font-bold transition active:scale-95 ${
-                    active ? "text-black" : "bg-white/10 text-white hover:bg-white/15"
+                    active
+                      ? "text-black"
+                      : "border border-black/15 bg-black/5 text-black/70 hover:bg-black/10"
                   }`}
                   style={active ? { background: color } : undefined}
                 >
@@ -113,10 +119,10 @@ export default function Home() {
         {/* play button */}
         <motion.button
           initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0, transition: { delay: 0.4 } }}
+          animate={{ opacity: 1, y: 0, transition: { delay: 0.4, duration: 0.55, ease: EASE_IN_OUT } }}
           onClick={play}
           disabled={loading}
-          className="font-display mt-10 rounded-full bg-gradient-to-r from-violet-500 via-pink-500 to-amber-400 px-10 py-4 text-lg font-black text-white shadow-[0_8px_40px_rgba(219,39,119,0.45)] transition hover:brightness-110 active:scale-95 disabled:opacity-60"
+          className="font-display mt-10 rounded-full bg-[#141210] px-10 py-4 text-lg font-bold text-[#C6F135] shadow-[0_8px_40px_rgba(20,18,16,0.3)] transition hover:brightness-110 active:scale-95 disabled:opacity-60"
         >
           {loading ? "Loading your year…" : "▶  Play my Wrapped"}
         </motion.button>
@@ -124,19 +130,19 @@ export default function Home() {
         {/* feature strip */}
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1, transition: { delay: 0.5 } }}
-          className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-white/50"
+          animate={{ opacity: 1, transition: { delay: 0.5, duration: 0.55, ease: EASE_IN_OUT } }}
+          className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-black/50"
         >
           <span>16 slides</span>
-          <span className="h-1 w-1 rounded-full bg-white/30" />
+          <span className="h-1 w-1 rounded-full bg-black/25" />
           <span>Wallet Score 0–100</span>
-          <span className="h-1 w-1 rounded-full bg-white/30" />
+          <span className="h-1 w-1 rounded-full bg-black/25" />
           <span>Shareable poster</span>
-          <span className="h-1 w-1 rounded-full bg-white/30" />
+          <span className="h-1 w-1 rounded-full bg-black/25" />
           <span>No wallet connection</span>
         </motion.div>
 
-        <p className="mt-8 text-[11px] leading-relaxed text-white/35">
+        <p className="mt-8 text-[11px] leading-relaxed text-black/40">
           Demo data for now — no real wallet, no signing, nothing leaves your
           browser. Real chain data (BscScan, Etherscan, Helius + CoinGecko
           prices) plugs into the adapter layer next.

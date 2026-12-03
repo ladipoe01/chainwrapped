@@ -11,9 +11,11 @@ interface ShareCardProps {
 }
 
 /**
- * The shareable poster. Styled with INLINE styles + hex colours only —
- * html-to-image snapshots this node to PNG, and exotic colour functions
- * (oklch/lab) do not survive the export. Keep it that way.
+ * The shareable poster, in the same visual system as the story:
+ * flat warm-ink background, acid-lime score, one ghost "2026" behind it.
+ * Styled with INLINE styles + hex/rgba colours only — html-to-image
+ * snapshots this node to PNG, and exotic colour functions (oklch/lab)
+ * do not survive the export. Keep it that way.
  */
 export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
   function ShareCard({ stats, grade }, ref) {
@@ -27,7 +29,7 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
           borderRadius: 28,
           overflow: "hidden",
           position: "relative",
-          background: "linear-gradient(160deg, #7C3AED 0%, #DB2777 48%, #F59E0B 100%)",
+          background: "#141210",
           color: "#FFFFFF",
           fontFamily: "'Space Grotesk', 'Inter', system-ui, sans-serif",
           padding: 28,
@@ -35,50 +37,65 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
           flexDirection: "column",
         }}
       >
-        {/* soft blobs */}
+        {/* ghost 2026 — flat low-opacity white, no stroke (export-safe) */}
         <div
           style={{
             position: "absolute",
-            width: 260,
-            height: 260,
-            borderRadius: "50%",
-            background: "rgba(255,255,255,0.16)",
-            top: -80,
-            right: -70,
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            overflow: "hidden",
           }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            width: 200,
-            height: 200,
-            borderRadius: "50%",
-            background: "rgba(0,0,0,0.18)",
-            bottom: -60,
-            left: -50,
-          }}
-        />
+        >
+          <span
+            style={{
+              fontSize: 210,
+              fontWeight: 700,
+              letterSpacing: "-0.02em",
+              lineHeight: 1,
+              whiteSpace: "nowrap",
+              color: "rgba(255,255,255,0.06)",
+              transform: "rotate(-8deg)",
+            }}
+          >
+            2026
+          </span>
+        </div>
+
+        {/* acid sparkle, bottom-right */}
+        <svg
+          width="54"
+          height="54"
+          viewBox="0 0 100 100"
+          style={{ position: "absolute", right: 20, bottom: 64, opacity: 0.9 }}
+        >
+          <path
+            d="M50 0 C56 34 66 44 100 50 C66 56 56 66 50 100 C44 66 34 56 0 50 C34 44 44 34 50 0 Z"
+            fill="#C6F135"
+          />
+        </svg>
 
         <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
-          <div style={{ fontSize: 13, letterSpacing: 3, fontWeight: 700, opacity: 0.85 }}>
+          <div style={{ fontSize: 13, letterSpacing: 3, fontWeight: 700, color: "#C6F135" }}>
             CHAINWRAPPED · 2026
           </div>
-          <div style={{ fontSize: 13, marginTop: 6, opacity: 0.75 }}>
+          <div style={{ fontSize: 13, marginTop: 6, color: "rgba(255,255,255,0.7)" }}>
             {shortAddress(stats.address)} · {stats.label}
           </div>
 
           <div style={{ marginTop: 34 }}>
-            <div style={{ fontSize: 15, opacity: 0.85 }}>Wallet Score</div>
+            <div style={{ fontSize: 15, color: "rgba(255,255,255,0.85)" }}>Wallet Score</div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
-              <span style={{ fontSize: 96, fontWeight: 900, lineHeight: 1 }}>
+              <span style={{ fontSize: 96, fontWeight: 700, lineHeight: 1, color: "#C6F135" }}>
                 {grade.score}
               </span>
               <span
                 style={{
                   fontSize: 40,
-                  fontWeight: 900,
-                  background: "#FFFFFF",
-                  color: "#7C3AED",
+                  fontWeight: 700,
+                  background: "#C6F135",
+                  color: "#141210",
                   borderRadius: 14,
                   padding: "2px 12px",
                   lineHeight: 1.2,
@@ -87,10 +104,10 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
                 {grade.letter}
               </span>
             </div>
-            <div style={{ fontSize: 24, fontWeight: 800, marginTop: 10 }}>
+            <div style={{ fontSize: 24, fontWeight: 700, marginTop: 10, color: "#FFFFFF" }}>
               {grade.persona.name}
             </div>
-            <div style={{ fontSize: 14, opacity: 0.85 }}>{grade.persona.tagline}</div>
+            <div style={{ fontSize: 14, color: "rgba(255,255,255,0.85)" }}>{grade.persona.tagline}</div>
           </div>
 
           <div
@@ -121,22 +138,22 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(
               <div
                 key={s.label}
                 style={{
-                  background: "rgba(255,255,255,0.14)",
+                  background: "rgba(255,255,255,0.08)",
                   borderRadius: 14,
                   padding: "12px 14px",
                 }}
               >
-                <div style={{ fontSize: 11, opacity: 0.75, letterSpacing: 1 }}>
+                <div style={{ fontSize: 11, color: "rgba(198,241,53,0.8)", letterSpacing: 1 }}>
                   {s.label.toUpperCase()}
                 </div>
-                <div style={{ fontSize: 22, fontWeight: 800, marginTop: 2 }}>
+                <div style={{ fontSize: 22, fontWeight: 700, marginTop: 2, color: "#FFFFFF" }}>
                   {s.value}
                 </div>
               </div>
             ))}
           </div>
 
-          <div style={{ marginTop: 22, fontSize: 12, opacity: 0.7, textAlign: "center" }}>
+          <div style={{ marginTop: 22, fontSize: 12, color: "rgba(255,255,255,0.5)", textAlign: "center" }}>
             chainwrapped · your year on-chain
           </div>
         </div>
