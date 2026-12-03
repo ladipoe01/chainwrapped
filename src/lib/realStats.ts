@@ -43,6 +43,8 @@ import { DEMO_WALLET } from "./mockData";
 export const YEAR = 2026;
 export const YEAR_START_S = Math.floor(Date.UTC(YEAR, 0, 1) / 1000);
 export const YEAR_START_MS = YEAR_START_S * 1000;
+/** First Ethereum block of 2026 (~24.1M); mirror paging starts here. */
+const START_BLOCK_2026 = 24100000;
 
 const SOL_RPC = "https://api.mainnet-beta.solana.com";
 const COINGECKO = "https://api.coingecko.com/api/v3";
@@ -572,11 +574,13 @@ function mirrorTsMs(item: { timestamp?: string; timeStamp?: string }): number {
 }
 
 /**
- * Parallel paging over an Etherscan-format mirror, newest first
- * (sort=desc). Pages are independent, so they are fetched in waves of 5.
- * Stops early once a whole wave is older than 2026 — with desc ordering
- * everything after that is older still. `extra` carries key/chainid
- * params for the keyed mirrors (Etherscan V2, BscScan).
+ * Parallel paging over an Etherscan-format mirror, oldest first from
+ * just before 2026 (sort=asc, startblock ~24.1M) — the year is read
+ * from January forward, so the busiest month and the NFT count reflect
+ * the whole year as far as the page cap reaches. Pages are independent,
+ * so they are fetched in waves of 5; stops on a short page. `extra`
+ * carries key/chainid params for the keyed mirrors (Etherscan V2,
+ * BscScan).
  */
 async function mirrorPages<T extends { hash?: string }>(
   base: string,
@@ -599,7 +603,7 @@ async function mirrorPages<T extends { hash?: string }>(
       pages.map(async (page) => {
         const url =
           `${base}?module=account&action=${action}&address=${address}` +
-          `&startblock=0&endblock=99999999&page=${page}&offset=${limit}&sort=desc${extra}`;
+          `&startblock=${START_BLOCK_2026}&endblock=99999999&page=${page}&offset=${limit}&sort=asc${extra}`;
         const j = (await fetchJson(url, {}, 15000)) as {
           status?: string;
           result?: T[] | string;
@@ -609,12 +613,9 @@ async function mirrorPages<T extends { hash?: string }>(
       }),
     );
     let shortPage = false;
-    let allOld = true;
     for (const items of results) {
       if (items.length < limit) shortPage = true;
       for (const it of items) {
-        const ms = mirrorTsMs(it as { timestamp?: string; timeStamp?: string });
-        if (ms >= YEAR_START_MS) allOld = false;
         const key = (it as { hash?: string }).hash ?? JSON.stringify(it);
         if (!seen.has(key)) {
           seen.add(key);
@@ -622,7 +623,7 @@ async function mirrorPages<T extends { hash?: string }>(
         }
       }
     }
-    if (shortPage || allOld) break;
+    if (shortPage) break;
     if (start + wave > maxPages) truncated = true;
   }
   return { items: all, truncated };
@@ -657,7 +658,7 @@ async function fetchEvmStatsMirror(
   const yTxs = txs.filter((t) => mirrorTsMs(t) >= YEAR_START_MS);
   const { items: erc20 } = await mirrorPages<MirrorErc20>(base, "tokentx", address, 100, 10, extra);
   const yErc20 = erc20.filter((t) => mirrorTsMs(t) >= YEAR_START_MS);
-  const { items: erc721 } = await mirrorPages<MirrorErc721>(base, "tokennfttx", address, 100, 4, extra);
+  const { items: erc721 } = await mirrorPages<MirrorErc721>(base, "tokennfttx", address, 100, 10, extra);
   const yNft = erc721.filter((t) => mirrorTsMs(t) >= YEAR_START_MS);
 
   const stats = await computeEvmStats(
@@ -822,17 +823,27 @@ async function fetchEvmStatsRpcPartial(
   const nativePrice = prices[cfg.priceKey] || 0;
   let txCount = 0;
   let balanceUsd = 0;
+  let countOk = false;
+  let balanceOk = false;
   try {
     const count = (await rpcCall(cfg.rpc, "eth_getTransactionCount", [address, "latest"], 8000)) as string;
     txCount = parseInt(count, 16);
+    countOk = true;
   } catch {
-    // probe already told us the chain is reachable-or-not; stay zero
+    // fall through to the honesty check below
   }
   try {
     const bal = (await rpcCall(cfg.rpc, "eth_getBalance", [address, "latest"], 8000)) as string;
     balanceUsd = (Number(BigInt(bal)) / 1e18) * nativePrice;
+    balanceOk = true;
   } catch {
-    // leave 0
+    // fall through to the honesty check below
+  }
+  if (!countOk && !balanceOk) {
+    // Both RPC calls failed — the chain is unreachable, not empty.
+    // Throw so the caller records "could not reach" instead of a
+    // partial row whose counts claim to be real but are zeros.
+    throw new Error(`Could not reach ${cfg.name} RPC (${cfg.rpc})`);
   }
   const s = emptyChainStats(cfg.id, address);
   s.txCount = txCount;
